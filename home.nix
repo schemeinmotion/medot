@@ -235,10 +235,12 @@
 
   programs.ssh = {
     enable = true;
-    matchBlocks = {
+    enableDefaultConfig = false;
+    settings = {
       "github.com" = {
-        hostname = "github.com";
-        identityFile = "~/.ssh/schemeinmotion"; 
+        HostName = "github.com";
+        User = "schemeinmotion";
+        IdentityFile = "~/.ssh/schemeinmotion";
       };
     };
   };
