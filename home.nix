@@ -27,7 +27,7 @@
     jdk21
     maven
     gradle
-    jetbrains.idea-oss
+    jetbrains.idea
     poppler-utils
     ueberzugpp
     unrar
@@ -36,7 +36,19 @@
     stdenv.cc
     python3
     python3Packages.pip
+    fastfetch
+    nmap
+    rpi-imager
+    virt-manager
+    virt-viewer
   ];
+
+  dconf.settings = {
+    "org/virt-manager/virt-manager/connections" = {
+      autoconnect = [ "qemu:///system" ];
+      uris = [ "qemu:///system" ];
+    };
+  };
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -219,6 +231,16 @@
   programs.java = {
     enable = true;
     package = pkgs.jdk21;
+  };
+
+  programs.ssh = {
+    enable = true;
+    matchBlocks = {
+      "github.com" = {
+        hostname = "github.com";
+        identityFile = "~/.ssh/schemeinmotion"; 
+      };
+    };
   };
 
 }
