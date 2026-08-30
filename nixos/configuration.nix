@@ -18,11 +18,8 @@
   # Enable networking
   networking.networkmanager.enable = true;
   networking.nameservers = [
-    #"1.1.1.1"
-    #"8.8.8.8"
-    "1.1.1.3" # Cloudflare
-    "1.0.0.3"
-    "185.228.168.10" # CleanBrowsing (Family Filter)
+    "1.1.1.1"
+    "8.8.8.8"
   ];
   networking.networkmanager.dns = "none";  
 
