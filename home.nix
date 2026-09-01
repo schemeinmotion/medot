@@ -41,6 +41,7 @@
     rpi-imager
     virt-manager
     virt-viewer
+    brightnessctl
   ];
 
   dconf.settings = {
@@ -53,6 +54,28 @@
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
+    XCURSOR_THEME = "Adwaita";
+    XCURSOR_SIZE = "24";
+  };
+
+  home.pointerCursor = {
+    enable = true;
+
+    gtk.enable = true;
+    x11.enable = true;
+
+    package = pkgs.adwaita-icon-theme;
+    name = "Adwaita";
+    size = 24;
+  };
+
+  gtk = {
+    enable = true;
+
+    iconTheme = {
+      package = pkgs.adwaita-icon-theme;
+      name = "Adwaita";
+    };
   };
 
   programs.fish = {
@@ -245,4 +268,195 @@
     };
   };
 
+  programs.wofi = {
+    enable = true;
+    # Optional: Configure default settings mapped to ~/.config/wofi/config
+    settings = {
+      width = 600;
+      height = 300;
+      location = "center";
+      show_icons = true;
+      term = "kitty";
+      allow_markup = true;
+      insensitive = true;
+      prompt = "Search Apps...";
+    };
+
+    # Optional: Custom CSS styling mapped to ~/.config/wofi/style.css
+    style = ''
+      window {
+        background-color: #1a1b26;
+        border: 2px solid #7aa2f7;
+        border-radius: 12px;
+        color: #acb0d0;
+        font-family: monospace;
+        font-size: 14px;
+      }
+
+      #input {
+        margin: 15px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        background-color: #24283b;
+        color: #c0caf5;
+      }
+
+      #inner-box {
+        margin: 0px 15px 15px 15px;
+        background-color: transparent;
+      }
+
+      #outer-box {
+        background-color: transparent;
+      }
+
+      #entry {
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+
+      #entry:selected {
+        background-color: #3b4261;
+        color: #7aa2f7;
+      }
+    '';
+  };
+
+  services.wayle = {
+    enable = true;
+    autoInstallDependencies = true;
+
+    # nix-instantiate --eval --expr 'builtins.fromTOML (builtins.readFile ./config.toml)' | nixfmt
+    settings = {
+      bar = {
+        bg = "transparent";
+        button-rounding = "lg";
+        button-variant = "basic";
+        layout = [
+          {
+            center = [
+              "clock"
+              "notifications"
+              "media"
+            ];
+            left = [
+              "dashboard"
+              "hyprland-workspaces"
+            ];
+            monitor = "eDP-1";
+            right = [
+              "volume"
+              "brightness"
+              "network"
+              "bluetooth"
+              "battery"
+              "dashboard"
+            ];
+            show = true;
+          }
+        ];
+        scale = 0.7;
+      };
+      modules = {
+        clock = {
+          dropdown-show-seconds = false;
+          format = "%H:%M:%S";
+        };
+      };
+      osd = {
+        monitor = "eDP-1";
+      };
+      styling = {
+        palette = {
+          bg = "#0a0a0a";
+          blue = "#33b1ff";
+          elevated = "#1f1f1f";
+          fg = "#f2f4f8";
+          fg-muted = "#a8aab1";
+          green = "#25be6a";
+          primary = "#78a9ff";
+          red = "#ee5396";
+          surface = "#161616";
+          yellow = "#08bdba";
+        };
+        scale = 0.85;
+        theme-provider = "wayle";
+      };
+      wallpaper = {
+        engine-enabled = true;
+        cycling-same-image = true;
+        monitors = [
+          {
+            fit-mode = "fill";
+            name = "eDP-1";
+            wallpaper = "/home/blue/Pictures/wallpaper/wall1.png";
+          }
+        ];
+      };
+    };
+  };
+
+
+
+  wayland.windowManager.hyprland = {
+    enable = true;
+
+    package = null;
+    portalPackage = null;
+
+    # UWSM handles the graphical session.
+    systemd.enable = false;
+
+    configType = "lua";
+    extraConfig = builtins.readFile ./hypr/hyprland.lua;
+  };
+
+  programs.kitty = {
+    enable = true;
+
+    settings = {
+      background = "#0a0a0a";
+      background_opacity = "0.85";
+      background_blur = 20;
+
+      # Font
+      font_family = "JetBrains Mono";
+      font_size = 11;
+
+      # Window
+      window_padding_width = 3;
+      hide_window_decorations = "yes";
+      confirm_os_window_close = 0;
+
+      # Cursor
+      cursor_shape = "block";
+      cursor_blink_interval = 0;
+
+      # Scrollback
+      scrollback_lines = 10000;
+
+      # Performance
+      repaint_delay = 10;
+      input_delay = 0;
+      sync_to_monitor = "yes";
+
+      # Bell
+      enable_audio_bell = "no";
+      visual_bell_duration = 0;
+
+      # URL
+      url_style = "curly";
+
+      # Tabs
+      tab_bar_style = "powerline";
+      tab_powerline_style = "slanted";
+
+      # Shell integration
+      shell_integration = "enabled";
+
+      # Clipboard
+      clipboard_control = "write-clipboard write-primary read-clipboard-ask read-primary-ask";
+    };
+  };
 }
