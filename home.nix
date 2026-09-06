@@ -338,7 +338,6 @@
             center = [
               "clock"
               "notifications"
-              "media"
             ];
             left = [
               "dashboard"

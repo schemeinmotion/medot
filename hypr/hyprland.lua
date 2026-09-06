@@ -7,12 +7,6 @@
 local mod = "SUPER"
 local terminal = "kitty"
 
-hl.env("GTK_IM_MODULE", "fcitx")
-hl.env("QT_IM_MODULE", "fcitx")
-hl.env("XMODIFIERS", "@im=fcitx")
-hl.env("SDL_IM_MODULE", "fcitx")
-hl.env("GLFW_IM_MODULE", "fcitx")
-
 --
 -- Monitor
 --
@@ -82,40 +76,40 @@ hl.config({
         animation = {
             {
                 name = "windows",
-                duration = 1,
-                speed = 4,
+                duration = 0.3,
+                speed = 6,
                 curve = "easeOut",
             },
             {
                 name = "windowsIn",
-                duration = 1,
-                speed = 4,
+                duration = 0.3,
+                speed = 6,
                 curve = "easeOut",
                 style = "popin 80%",
             },
             {
                 name = "windowsOut",
-                duration = 1,
-                speed = 4,
+                duration = 0.3,
+                speed = 6,
                 curve = "easeInOut",
                 style = "popin 80%",
             },
             {
                 name = "border",
-                duration = 1,
-                speed = 4,
+                duration = 0.3,
+                speed = 6,
                 curve = "easeOut",
             },
             {
                 name = "fade",
-                duration = 1,
-                speed = 4,
+                duration = 0.3,
+                speed = 6,
                 curve = "easeOut",
             },
             {
                 name = "workspaces",
-                duration = 1,
-                speed = 5,
+                duration = 0.3,
+                speed = 6,
                 curve = "easeInOut",
             },
         },
@@ -195,7 +189,8 @@ hl.bind(
 )
 
 
-hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind(mod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
 
 hl.bind(
@@ -467,3 +462,7 @@ hl.config({
         "XCURSOR_SIZE,14",
     },
 })
+
+hl.bind(mod .. " + W + N", hl.dsp.exec_cmd("wayle wallpaper next"))
+hl.bind(mod .. " + W + P", hl.dsp.exec_cmd("wayle wallpaper previous"))
+
