@@ -23,7 +23,6 @@
     btop
     fastfetch
     libreoffice-qt
-    wpsoffice
     jdk21
     maven
     gradle
@@ -42,6 +41,17 @@
     virt-manager
     virt-viewer
     brightnessctl
+    flameshot
+    grim
+    slurp
+    wl-clipboard
+    pdfcraft
+    wordcraft
+    gridcraft
+    deckcraft
+    photocraft
+    vectorcraft
+    figcraft
   ];
 
   dconf.settings = {

@@ -20,43 +20,43 @@
   networking.nameservers = [
     "1.1.1.1"
     "8.8.8.8"
+    #"1.1.1.3"
+    #"1.0.0.3"
   ];
   networking.networkmanager.dns = "none";  
 
-  networking.extraHosts = ''
-    127.0.0.1 voz.vn
-    ::1 voz.vn
-    127.0.0.1 pinterest.com
-    ::1 pinterest.com
-    127.0.0.1 www.pinterest.com
-    ::1 www.pinterest.com
-    127.0.0.1 subsource.net
-    ::1 subsource.net
-    127.0.0.1 soundcloud.com
-    ::1 soundcloud.com
-    127.0.0.1 threads.com
-    ::1 threads.com
-    127.0.0.1 instagram.com
-    ::1 instagram.com
-    127.0.0.1 instagram.com
-    ::1 instagram.com
-    127.0.0.1 facebook.com
-    ::1 facebook.com
-    127.0.0.1 www.facebook.com
-    ::1 www.facebook.com
-    127.0.0.1 tiktok.com
-    ::1 tiktok.com
-    127.0.0.1 www.tiktok.com
-    ::1 www.tiktok.com
-    127.0.0.1 youtube.com
-    ::1 youtube.com
-    127.0.0.1 www.youtube.com
-    ::1 www.youtube.com
-    127.0.0.1 reddit.com
-    ::1 reddit.com
-    127.0.0.1 www.reddit.com
-    ::1 www.reddit.com
-  '';
+  #networking.extraHosts = ''
+  #  127.0.0.1 voz.vn
+  #  ::1 voz.vn
+  #  127.0.0.1 pinterest.com
+  #  ::1 pinterest.com
+  #  127.0.0.1 www.pinterest.com
+  #  ::1 www.pinterest.com
+  #  127.0.0.1 subsource.net
+  #  ::1 subsource.net
+  #  127.0.0.1 soundcloud.com
+  #  ::1 soundcloud.com
+  #  127.0.0.1 threads.com
+  #  ::1 threads.com
+  #  127.0.0.1 instagram.com
+  #  ::1 instagram.com
+  #  127.0.0.1 instagram.com
+  #  ::1 instagram.com
+  #  127.0.0.1 facebook.com
+  #  ::1 facebook.com
+  #  127.0.0.1 www.facebook.com
+  #  ::1 www.facebook.com
+  #  127.0.0.1 tiktok.com
+  #  ::1 tiktok.com
+  #  127.0.0.1 www.tiktok.com
+  #  ::1 www.tiktok.com
+  #  127.0.0.1 youtube.com
+  #  ::1 youtube.com
+  #  127.0.0.1 www.youtube.com
+  #  ::1 www.youtube.com
+  #  127.0.0.1 x.com
+  #  ::1 x.com
+  #'';
 
   time.timeZone = "Asia/Ho_Chi_Minh";
 

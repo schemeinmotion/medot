@@ -466,3 +466,9 @@ hl.config({
 hl.bind(mod .. " + W + N", hl.dsp.exec_cmd("wayle wallpaper next"))
 hl.bind(mod .. " + W + P", hl.dsp.exec_cmd("wayle wallpaper previous"))
 
+-- Chụp toàn màn hình
+hl.bind("Print", hl.dsp.exec_cmd([[mkdir -p ~/Pictures/Screenshots && grim - | tee ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy && notify-send 'Screenshot' 'Đã lưu và copy toàn màn hình']]))
+
+-- Chụp vùng chọn
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd([[mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy && notify-send 'Screenshot' 'Đã lưu và copy vùng chọn']]))
+
